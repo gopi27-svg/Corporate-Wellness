@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Wellness | USDC Registration</title>
+    <style>
+        :root {
+            --primary-color: #003366; 
+            --accent-color: #27ae60;
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .logo-header { text-align: center; margin-bottom: 25px; }
+        .logo-header img { max-width: 180px; height: auto; }
+
+        .progress-bar {
+            height: 4px;
+            background: #e2e8f0;
+            margin-bottom: 30px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            width: 50%;
+            transition: width 0.4s ease;
+        }
+
+        .form-section { display: none; animation: fadeIn 0.4s ease-in-out; }
+        .form-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--primary-color); font-size: 24px; margin-bottom: 5px; text-align: center; }
+        .subtitle { text-align: center; color: var(--accent-color); font-weight: bold; margin-bottom: 20px; }
+
+        .info-box {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .highlights-list { padding-left: 20px; margin: 15px 0; }
+        .highlights-list li { margin-bottom: 8px; }
+
+        .urgency-tag {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            display: inline-block;
+            font-size: 0.9em;
+        }
+
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.9em; color: #475569; }
+        
+        /* General Inputs */
+        input[type="text"], 
+        input[type="email"], 
+        input[type="tel"], 
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        /* FIXED CHECKBOX STYLING */
+        .consent-wrapper {
+            background: #fffbeb;
+            padding: 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start; /* Aligns box to the top of text */
+            gap: 12px;
+            margin-top: 25px;
+            border: 1px solid #fef3c7;
+        }
+
+        input[type="checkbox"] {
+            width: 18px !important;   /* Force small width */
+            height: 18px !important;  /* Force small height */
+            margin: 0;
+            margin-top: 4px;          /* Vertical alignment with text */
+            cursor: pointer;
+            flex-shrink: 0;           /* Prevents box from squishing */
+        }
+
+        .consent-text { 
+            font-size: 0.82em; 
+            line-height: 1.6; 
+            color: #451a03; 
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .btn-container { display: flex; gap: 12px; margin-top: 30px; }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-next, .btn-submit { background-color: var(--primary-color); color: white; }
+        .btn-back { background-color: #e2e8f0; color: #475569; }
+        button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+        /* POP UP STYLES */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: popIn 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon { font-size: 50px; color: var(--accent-color); margin-bottom: 15px; }
+        .modal-content h2 { color: var(--primary-color); margin: 0 0 10px 0; }
+        .modal-content p { color: #64748b; font-size: 15px; line-height: 1.5; margin-bottom: 20px; }
+        .modal-btn { background: var(--accent-color); color: white; width: 100%; }
+
+        @media (max-width: 480px) {
+            .container { padding: 25px 20px; }
+            .btn-container { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo-header">
+        <img src="https://i.postimg.cc/pTJQwfkV/USDC-Logo.png" alt="USDC Logo">
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <form id="wellnessForm">
+        <!-- SECTION 1 -->
+        <div class="form-section active" id="section1">
+            <h1>Corporate Wellness</h1>
+            <div class="subtitle">Alternative Healing Sessions</div>
+            <div class="info-box">
+                <p><strong>Duration:</strong> 3 Consecutive Days | 90 Minutes Per Session</p>
+                <strong>Session Highlights:</strong>
+                <ul class="highlights-list">
+                    <li>Live & experiential focus on circulation</li>
+                    <li>Pain relief & stress reduction</li>
+                    <li>Individual attention & group healing</li>
+                </ul>
+                <div class="urgency-tag">Limited Registration: Only 20 slots available</div>
+            </div>
+            <div class="btn-container"><button type="button" class="btn-next" onclick="showSection(2)">Register Now &rarr;</button></div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="form-section" id="section2">
+            <h1>Employee Details</h1>
+            <div class="form-group">
+                <label>Employee Name *</label>
+                <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+                <label>Employee Code *</label>
+                <input type="text" name="emp_code" required>
+            </div>
+            <div class="form-group">
+                <label>Contact Number *</label>
+                <input type="tel" name="phone" required>
+            </div>
+            <div class="form-group">
+                <label>Employee Email ID *</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>Department *</label>
+                <input type="text" name="department" required>
+            </div>
+            <div class="form-group">
+                <label>Designation *</label>
+                <input type="text" name="designation" required>
+            </div>
+            <div class="form-group">
+                <label>Location *</label>
+                <select name="location" required>
+                    <option value="" disabled selected>Select a location</option>
+                    <option value="The High Street">The High Street</option>
+                    <option value="JP Nagar">JP Nagar</option>
+                </select>
+            </div>
+            
+            <div class="consent-wrapper">
+                <input type="checkbox" id="consent" required>
+                <label for="consent" class="consent-text">
+                    <strong>Consent Statement:</strong> I understand that the Corporate Wellness | Alternative Healing Sessions are designed to support overall well-being through alternative and complementary practices. I acknowledge that these sessions are not a substitute for medical diagnosis or treatment. I agree to participate with an open mind and provide feedback as required.
+                </label>
+            </div>
+
+            <div class="btn-container">
+                <button type="button" class="btn-back" onclick="showSection(1)">Back</button>
+                <button type="submit" id="submitBtn" class="btn-submit">Submit Registration</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- SUCCESS POP UP -->
+<div class="modal-overlay" id="successModal">
+    <div class="modal-content">
+        <div class="success-icon">✓</div>
+        <h2>Thank You!</h2>
+        <p>Your registration has been captured successfully. Details have been shared with Priya.</p>
+        <button class="modal-btn" onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyD15Oa4oD61Hb99Qyhu34F9LwIGv49GSincIp1EhnZhKsQkZDO5c9f6NmypJFwnfjU/exec';
+    const form = document.getElementById('wellnessForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const modal = document.getElementById('successModal');
+
+    function showSection(step) {
+        document.getElementById('section1').classList.remove('active');
+        document.getElementById('section2').classList.remove('active');
+        document.getElementById('section' + step).classList.add('active');
+        document.getElementById('progressFill').style.width = step === 1 ? '50%' : '100%';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = "Processing...";
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                modal.style.display = 'flex';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = "Submit Registration";
+            })
+            .catch(error => {
+                alert('Submission failed. Please check your internet connection.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = "Submit Registration";
+            });
+    });
+
+    function closePopup() {
+        modal.style.display = 'none';
+        form.reset();
+        showSection(1);
+    }
+</script>
+
+</body>
+</html>
